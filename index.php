@@ -52,18 +52,12 @@ $movies = $stmt1->execute();
 	<h2>Shows movies</h2>
 	<?php
 	$sql1 = "SELECT * FROM exam_movies";
-	// Execute the SQL query
 	$result = $conn->query($sql1);
+	$result->fetch_all();
+	
+	echo "$result[title][0]";
 
-	// Process the result set
-	if ($result->num_rows > 0) {
-  	// Output data of each row
-  while($row = $result->fetch_all()) {
-    echo "Name: " . $row["title"]. " " . $row["rating"]. "<br>";
-  }
-} else {
-  echo "0 results";
-}
+
 	?>
 </body>
 </html>
